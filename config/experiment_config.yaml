@@ -1,0 +1,28 @@
+experiment:
+  name: "baseline_text_classification"
+  version: "1.0"
+  seed: 42
+
+data:
+  source: "sklearn_20newsgroups"  # or "custom_csv", "web_scraping"
+  categories: ['alt.atheism', 'soc.religion.christian', 'comp.graphics', 'sci.med']
+  test_size: 0.3
+
+preprocessing:
+  text:
+    lowercase: true
+    remove_stopwords: true
+    max_features: 5000
+    ngram_range: [1, 2]
+
+model:
+  type: "logistic_regression"  # or "svm", "naive_bayes"
+  params:
+    C: 1.0
+    max_iter: 1000
+    solver: "lbfgs"
+
+logging:
+  level: "INFO"
+  save_predictions: true
+  save_errors: true
